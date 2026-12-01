@@ -38,8 +38,8 @@
                     Katalog Barang
                 </a>
 
-                <a href="{{ url('/vendor') }}"
-                   class="{{ request()->is('vendor*') ? 'active' : '' }}">
+                <a href="{{ url('/suppliers') }}"
+                   class="{{ request()->is('suppliers*') ? 'active' : '' }}">
                     Data Vendor
                 </a>
 
