@@ -20,6 +20,8 @@ class DatabaseSeeder extends Seeder
         $this->call([
             UserSeeder::class,
             BarangSeeder::class,
+            SupplierSeeder::class,
+            RakSeeder::class,
         ]);
 
         // User::factory()->create([

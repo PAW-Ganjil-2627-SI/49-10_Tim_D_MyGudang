@@ -114,7 +114,7 @@
         </div>
     </div>
 
-    <form action="{{ route('logout') }}" method="POST">
+    {{-- <form action="{{ route('logout') }}" method="POST">
         @csrf
         <button
             type="submit"
@@ -123,6 +123,6 @@
                     cursor:pointer;">
             Logout
         </button>
-    </form>
+    </form> --}}
 
 @endsection

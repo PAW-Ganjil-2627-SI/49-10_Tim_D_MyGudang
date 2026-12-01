@@ -5,11 +5,10 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\BarangController;
 use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\RakController;
+use App\Http\Controllers\BarangController;
 use App\Http\Controllers\SupplierController;
-// use App\Http\Controllers\RakController;
+use App\Http\Controllers\RakController;
 
 Route::get('/', function () {
     return redirect()->route('dashboard');
@@ -26,40 +25,96 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
 
-    // Dashboard utama
+    // Dashboard
     Route::get('/dashboard', [DashboardController::class, 'index'])
         ->name('dashboard');
 
-    // MODUL KATALOG BARANG
-
-    // Semua pengguna dapat melihat barang
-    Route::get('/barang', [BarangController::class, 'index'])
-        ->name('barang.index');
-
-    Route::get('/barang/{barang}', [BarangController::class, 'show'])
-        ->name('barang.show');
-
-
-    // Hanya admin yang dapat mengelola barang
+    // admin
     Route::middleware('admin')->group(function () {
 
-        Route::get('/barang/create', [BarangController::class, 'create'])
-            ->name('barang.create');
+        // Katalog Barang: tambah, simpan, edit, update, hapus
+        Route::resource('barang', BarangController::class)
+            ->except(['index', 'show']);
 
-        Route::post('/barang', [BarangController::class, 'store'])
-            ->name('barang.store');
+        // Data Vendor / Supplier: tambah, simpan, edit, update, hapus
+        Route::resource('suppliers', SupplierController::class)
+            ->except(['index', 'show']);
 
-        Route::get('/barang/{barang}/edit', [BarangController::class, 'edit'])
-            ->name('barang.edit');
+        // Data Zonasi & Rak: tambah, simpan, edit, update, hapus
+        Route::resource('raks', RakController::class)
+            ->except(['index', 'show']);
 
-        Route::put('/barang/{barang}', [BarangController::class, 'update'])
-            ->name('barang.update');
 
-        Route::delete('/barang/{barang}', [BarangController::class, 'destroy'])
-            ->name('barang.destroy');
+        // Cek koneksi database (khusus admin)
+        Route::get('/cek-koneksi', function () {
 
+            try {
+                DB::connection()->getPdo();
+
+                $database = DB::connection()->getDatabaseName();
+                $tabelAda = Schema::hasTable('barang');
+
+                $jumlahBarang = $tabelAda
+                    ? DB::table('barang')->count()
+                    : 0;
+
+                return response()->json([
+                    'status' => 'Koneksi berhasil',
+                    'database' => $database,
+                    'tabel_barang' => $tabelAda ? 'ada' : 'belum ada',
+                    'jumlah_barang' => $jumlahBarang,
+                ]);
+
+            } catch (\Exception $e) {
+
+                return response()->json([
+                    'status' => 'Koneksi gagal',
+                    'pesan' => $e->getMessage(),
+                ], 500);
+
+            }
+
+        })->name('cek-koneksi');
     });
+    // // Semua pengguna dapat melihat barang
+    // Route::get('/barang', [BarangController::class, 'index'])
+    //     ->name('barang.index');
 
+    // Route::get('/barang/{barang}', [BarangController::class, 'show'])
+    //     ->name('barang.show');
+
+
+    // // Hanya admin yang dapat mengelola barang
+    // Route::middleware('admin')->group(function () {
+
+    //     Route::get('/barang/create', [BarangController::class, 'create'])
+    //         ->name('barang.create');
+
+    //     Route::post('/barang', [BarangController::class, 'store'])
+    //         ->name('barang.store');
+
+    //     Route::get('/barang/{barang}/edit', [BarangController::class, 'edit'])
+    //         ->name('barang.edit');
+
+    //     Route::put('/barang/{barang}', [BarangController::class, 'update'])
+    //         ->name('barang.update');
+
+    //     Route::delete('/barang/{barang}', [BarangController::class, 'destroy'])
+    //         ->name('barang.destroy');
+
+    // });
+
+    // Katalog Barang
+    Route::resource('barang', BarangController::class)
+        ->only(['index', 'show']);
+
+    // Data Vendor / Supplier
+    Route::resource('suppliers', SupplierController::class)
+        ->only(['index', 'show']);
+
+    // Data Zonasi & Rak
+    Route::resource('raks', RakController::class)
+        ->only(['index']);
 
     // LOGOUT
 
@@ -130,4 +185,3 @@ Route::middleware('auth')->group(function () {
 Route::middleware(['auth'])->group(function () {
     Route::resource('suppliers', SupplierController::class);
 });
-    

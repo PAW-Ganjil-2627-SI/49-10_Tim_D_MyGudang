@@ -1,337 +1,86 @@
-/* body {
-  background: #f5f6f8;
-  color: #25282d;
-  font-family: Arial, Helvetica, sans-serif;
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-.page-container {
-  max-width: 1250px;
-  margin: 0 auto;
-  padding: 40px 20px;
-}
-
-.topbar {
-  margin-bottom: 30px;
-}
-
-.brand-title {
-  font-size: 27px;
-  font-weight: 700;
-  margin-bottom: 6px;
-}
-
-.brand-desc {
-  color: #73777d;
-  margin: 0;
-  font-size: 14px;
-}
-
-.btn-add {
-  background: #212529;
-  border: none;
-  color: #fff;
-  padding: 10px 17px;
-  border-radius: 7px;
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
-  display: inline-block;
-}
-
-.btn-add:hover {
-  background: #343a40;
-  color: #fff;
-}
-
-.inventory-card {
-  background: #fff;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
-  overflow: hidden;
-}
-
-.card-header-custom {
-  padding: 20px 22px;
-  border-bottom: 1px solid #e9ecef;
-  background: #fff;
-}
-
-.card-title {
-  font-size: 17px;
-  font-weight: 700;
-  margin: 0;
-}
-
-.card-subtitle {
-  color: #8a8f95;
-  font-size: 13px;
-  margin: 5px 0 0;
-}
-
-.table {
-  margin: 0;
-  font-size: 14px;
-}
-
-.table thead th {
-  background: #f8f9fa;
-  color: #555b61;
-  border-bottom: 1px solid #dee2e6;
-  border-top: none;
-  padding: 13px 15px;
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: .3px;
-  white-space: nowrap;
-}
-
-.table tbody td {
-  padding: 15px;
-  border-color: #edf0f2;
-  color: #42474d;
-}
-
-.table tbody tr:hover {
-  background: #fafafa;
-}
-
-.code-badge {
-  display: inline-block;
-  background: #f1f3f5;
-  color: #495057;
-  border-radius: 5px;
-  padding: 5px 8px;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.stock {
-  font-weight: 700;
-  color: #25282d;
-}
-
-.btn-action {
-  border-radius: 5px;
-  padding: 6px 10px;
-  font-size: 12px;
-  font-weight: 600;
-  text-decoration: none;
-  display: inline-block;
-}
-
-.btn-edit {
-  color: #495057;
-  background: #f1f3f5;
-  border: 1px solid #dee2e6;
-}
-
-.btn-edit:hover {
-  background: #e9ecef;
-  color: #212529;
-}
-
-.btn-delete {
-  color: #b02a37;
-  background: #fff;
-  border: 1px solid #f1b0b7;
-}
-
-.btn-delete:hover {
-  background: #fff5f5;
-  color: #842029;
-}
-
-.form-card {
-  background: #fff;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
-  overflow: hidden;
-  padding: 28px;
-}
-
-.page-title {
-  font-size: 27px;
-  font-weight: 700;
-  margin-bottom: 6px;
-}
-
-.page-desc {
-  color: #73777d;
-  font-size: 14px;
-  margin-bottom: 20px;
-}
-
-.section-title {
-  font-size: 17px;
-  font-weight: 700;
-  margin-bottom: 4px;
-}
-
-.section-desc {
-  color: #73777d;
-  font-size: 13px;
-  margin-bottom: 20px;
-}
-
-.form-label {
-  font-size: 13px;
-  font-weight: 600;
-  color: #454a50;
-  margin-bottom: 7px;
-}
-
-.form-control,
-.form-select {
-  border: 1px solid #d9dde1;
-  border-radius: 6px;
-  min-height: 42px;
-  font-size: 14px;
-  color: #343a40;
-  box-shadow: none !important;
-}
-
-.form-control:focus,
-.form-select:focus {
-  border-color: #9da3a9;
-  box-shadow: 0 0 0 2px rgba(108, 117, 125, 0.08) !important;
-}
-
-textarea.form-control {
-  padding-top: 10px;
-  padding-left: 12px;
-  resize: vertical;
-}
-
-.form-control::placeholder {
-  color: #adb3b8;
-}
-
-.btn-save,
-.btn-update {
-  background: #212529;
-  border: none;
-  color: #fff;
-  border-radius: 6px;
-  padding: 10px 18px;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.btn-save:hover,
-.btn-update:hover {
-  background: #343a40;
-  color: #fff;
-}
-
-.btn-back {
-  background: #fff;
-  color: #495057;
-  border: 1px solid #d9dde1;
-  border-radius: 6px;
-  padding: 10px 18px;
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.btn-back:hover {
-  background: #f8f9fa;
-  color: #212529;
-}
-
-@media (max-width: 768px) {
-  .page-container {
-    padding: 25px 12px;
-  }
-
-  .topbar {
-    align-items: flex-start !important;
-    gap: 15px;
-    flex-direction: column;
-  }
-
-  .btn-add {
-    width: 100%;
-  }
-
-  .form-card {
-    padding: 20px;
-  }
-
-  .page-title,
-  .brand-title {
-    font-size: 23px;
-  }
-}
-
-.form-wrapper {
-  max-width: 760px;
-  margin: 0 auto;
-}
-
-.pre-line {
-  white-space: pre-line;
-}
-
-.search-form .form-control {
-  min-width: 220px;
-}
-
-@media (max-width: 768px) {
-  .search-form {
-    width: 100%;
-  }
-
-  .search-form .form-control {
-    flex: 1;
-    min-width: 0;
-  }
-} */
-
-
-/* ===== GLOBAL LAYOUT ===== */
+/* =========================================
+   1. GLOBAL STYLE
+========================================= */
 
 :root {
     --primary: #126765;
     --primary-dark: #0e5553;
+    --primary-light: #e6f1f0;
+
     --background: #f5f7f7;
+    --white: #ffffff;
+
+    --text: #263333;
+    --text-secondary: #737d80;
+
+    --border: #e1e7e7;
+
+    --danger: #a94442;
+    --danger-light: #fff1f1;
+
+    --radius: 8px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100vh;
 }
 
 body {
-    margin: 0;
     background: var(--background);
-    font-family: Arial, sans-serif;
-    color: #263333;
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
 }
+
+
+/* =========================================
+   2. GLOBAL LAYOUT
+========================================= */
 
 .app-layout {
     display: flex;
     min-height: 100vh;
 }
 
-/* ===== SIDEBAR ===== */
-
 .sidebar {
     width: 220px;
+    min-width: 220px;
     background: var(--primary);
-    color: white;
+    color: var(--white);
+
     position: fixed;
     top: 0;
     bottom: 0;
     left: 0;
+
     padding: 22px 15px;
     display: flex;
     flex-direction: column;
+
+    z-index: 100;
 }
 
 .sidebar-brand {
     font-size: 21px;
     font-weight: bold;
     padding: 10px;
-    margin-bottom: 30px;
+    margin-bottom: 20px;
+}
+
+.sidebar-brand small {
+    display: block;
+    margin-top: 5px;
+    font-size: 11px;
+    font-weight: normal;
+    color: #c9e4e1;
 }
 
 .sidebar-menu {
@@ -344,8 +93,9 @@ body {
     color: #dcebea;
     padding: 11px 13px;
     border-radius: 7px;
-    font-size: 14px;
+    font-size: 13px;
     text-decoration: none;
+    transition: 0.2s;
 }
 
 .sidebar-menu a:hover,
@@ -365,44 +115,122 @@ body {
     margin-top: auto;
     padding: 10px;
     color: #b8dfd8;
-    font-size: 17px;
+    font-size: 14px;
     font-weight: bold;
 }
 
-/* ===== MAIN CONTENT ===== */
 
+/* AREA KONTEN */
+
+.main-area,
 .main-content {
+    flex: 1;
+    min-width: 0;
     width: calc(100% - 220px);
     margin-left: 220px;
 }
 
+.content-area,
+.page-container {
+    padding: 25px;
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+
+/* =========================================
+   3. HEADER / TOPBAR
+========================================= */
+
 .topbar {
-    height: 65px;
+    min-height: 65px;
     background: white;
-    border-bottom: 1px solid #e5eaea;
+    border-bottom: 1px solid var(--border);
+
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 25px;
+
+    padding: 12px 25px;
 }
 
-.topbar h5 {
+.topbar h5,
+.topbar h6 {
     margin: 0;
     color: var(--primary);
     font-weight: bold;
 }
 
-.page-container {
-    padding: 25px;
+.topbar-user,
+.header-user {
+    display: flex;
+    align-items: center;
+    gap: 15px;
 }
 
-/* ===== DASHBOARD ===== */
+.topbar-user form,
+.header-user form {
+    margin: 0;
+}
+
+.nama-user {
+    font-size: 14px;
+    color: var(--primary);
+}
+
+.icon-profile {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.btn-logout,
+.tombol-logout {
+    background: var(--danger);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 15px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-logout:hover,
+.tombol-logout:hover {
+    background: #873b39;
+    color: white;
+}
+
+
+/* =========================================
+   4. DASHBOARD
+========================================= */
+
+.welcome-section {
+    margin-bottom: 22px;
+}
+
+.welcome-section h4 {
+    font-size: 21px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.welcome-section p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin: 0;
+}
 
 .welcome-card,
 .content-card {
     background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
     padding: 20px;
-    border-radius: 10px;
     margin-bottom: 20px;
 }
 
@@ -413,44 +241,828 @@ body {
     margin-bottom: 20px;
 }
 
-.stat-card {
+.stat-card,
+.summary-card {
     background: var(--primary);
     color: white;
-    padding: 20px;
-    border-radius: 10px;
+    padding: 18px;
+    border-radius: var(--radius);
 }
 
-.stat-card h3 {
-    font-size: 27px;
+.stat-card h3,
+.summary-card h3 {
+    font-size: 26px;
+    font-weight: bold;
     margin: 8px 0;
 }
 
-.stat-card p {
-    margin: 0;
+.stat-card p,
+.summary-card small {
     color: #d0e6e1;
+    margin: 0;
 }
 
-/* ===== RESPONSIVE ===== */
+.summary-label {
+    color: #d0e6e1;
+    font-size: 12px;
+}
+
+.card-heading {
+    padding-bottom: 14px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+.card-heading h6 {
+    font-size: 15px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.card-footer-link {
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+}
+
+.card-footer-link a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+
+/* =========================================
+   5. HALAMAN MODUL / JUDUL
+========================================= */
+
+.brand-title,
+.page-title {
+    font-size: 25px;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.brand-desc,
+.page-desc {
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.section-title {
+    font-size: 17px;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.section-desc {
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+
+/* =========================================
+   6. TOMBOL TAMBAH
+========================================= */
+
+.btn-add,
+.tombol-tambah {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    border: 1px solid var(--primary);
+    border-radius: 6px;
+
+    padding: 9px 15px;
+
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-add:hover,
+.tombol-tambah:hover {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+    color: white;
+}
+
+
+/* =========================================
+   7. TOOLBAR DAN PENCARIAN TABEL
+========================================= */
+
+.tabel-toolbar,
+.table-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    background: white;
+    padding: 12px;
+
+    margin-bottom: 12px;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.search-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.search-form .form-control {
+    min-width: 220px;
+}
+
+.search-box-tabel {
+    position: relative;
+    background: #f5f7f7;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.search-icon-tabel {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 14px;
+    height: 14px;
+}
+
+.search-box-tabel-placeholder {
+    width: 100%;
+    padding: 9px 12px 9px 34px;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 13px;
+}
+
+
+/* =========================================
+   8. TABEL GLOBAL
+========================================= */
+
+.inventory-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.card-header-custom {
+    padding: 18px 20px;
+    background: white;
+    border-bottom: 1px solid var(--border);
+}
+
+.card-title {
+    font-size: 16px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.card-subtitle {
+    color: var(--text-secondary);
+    font-size: 12px;
+    margin: 5px 0 0;
+}
+
+/* Tabel Bootstrap */
+
+.table {
+    width: 100%;
+    margin: 0;
+    font-size: 13px;
+}
+
+.table thead th {
+    background: #f5f7f7;
+    color: #555f60;
+
+    border-bottom: 1px solid var(--border);
+    border-top: none;
+
+    padding: 13px 15px;
+
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+}
+
+.table tbody td {
+    padding: 13px 15px;
+    border-color: #edf0f2;
+    color: #424b4c;
+    vertical-align: middle;
+}
+
+.table tbody tr:hover {
+    background: #fafcfc;
+}
+
+/* Tabel khusus Rak */
+
+.tabel-rak {
+    width: 100%;
+    margin: 0;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.tabel-rak th {
+    text-align: left;
+    padding: 13px 15px;
+    background: #f5f7f7;
+    color: #555f60;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+}
+
+.tabel-rak td {
+    padding: 13px 15px;
+    background: white;
+    color: #424b4c;
+    font-size: 13px;
+    border-bottom: 1px solid #edf0f2;
+}
+
+.tabel-rak tr:last-child td {
+    border-bottom: none;
+}
+
+.tabel-rak tbody tr:hover td {
+    background: #fafcfc;
+}
+
+.kolom-ganjil,
+.kolom-genap {
+    background: white;
+}
+
+
+/* =========================================
+   9. TOMBOL AKSI EDIT DAN HAPUS
+========================================= */
+
+.action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.action-buttons form {
+    display: inline;
+    margin: 0;
+}
+
+.btn-action,
+.btn-edit,
+.btn-delete,
+.tombol-edit,
+.tombol-hapus {
+    display: inline-block;
+    border-radius: 5px;
+    padding: 6px 11px;
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+/* Edit */
+
+.btn-edit,
+.tombol-edit {
+    color: var(--primary);
+    background: var(--primary-light);
+    border: 1px solid #c8e0dd;
+}
+
+.btn-edit:hover,
+.tombol-edit:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+}
+
+/* Hapus */
+
+.btn-delete,
+.tombol-hapus {
+    color: var(--danger);
+    background: white;
+    border: 1px solid #edc2c2;
+}
+
+.btn-delete:hover,
+.tombol-hapus:hover {
+    background: var(--danger-light);
+    color: #842029;
+}
+
+.form-hapus {
+    display: inline;
+    margin: 0;
+}
+
+
+/* =========================================
+   10. BADGE DATA
+========================================= */
+
+.code-badge {
+    display: inline-block;
+    background: #f1f3f5;
+    color: #495057;
+    border-radius: 5px;
+    padding: 5px 8px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.stock {
+    font-weight: bold;
+    color: var(--text);
+}
+
+.status-success {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: #d9eee4;
+    color: #21764c;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+
+/* =========================================
+   11. FORM TAMBAH DAN EDIT
+========================================= */
+
+.form-card,
+.form-input {
+    width: 100%;
+    max-width: 760px;
+    margin: 20px auto;
+
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.form-card {
+    padding: 25px;
+}
+
+.form-input {
+    max-width: 500px;
+}
+
+.form-header {
+    background: var(--primary);
+    padding: 16px;
+    text-align: center;
+}
+
+.form-header h2 {
+    color: white;
+    font-size: 21px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.form-body {
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+}
+
+.form-body label,
+.form-label {
+    color: #454a50;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.form-body label {
+    margin-top: 16px;
+}
+
+.form-body small {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.form-control,
+.form-select,
+.form-body input,
+.form-body select {
+    width: 100%;
+    min-height: 42px;
+
+    padding: 9px 12px;
+
+    color: #343a40;
+    background: white;
+
+    border: 1px solid #d9dde1;
+    border-radius: 6px;
+
+    font-size: 13px;
+    box-shadow: none !important;
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-body input:focus,
+.form-body select:focus {
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(18,103,101,0.08) !important;
+}
+
+.form-control::placeholder {
+    color: #adb3b8;
+}
+
+textarea.form-control {
+    padding-top: 10px;
+    resize: vertical;
+}
+
+.form-wrapper {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.pre-line {
+    white-space: pre-line;
+}
+
+
+/* =========================================
+   12. TOMBOL FORM
+========================================= */
+
+.form-action {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.btn-save,
+.btn-update,
+.tombol-simpan {
+    background: var(--primary);
+    color: white;
+    border: 1px solid var(--primary);
+    border-radius: 6px;
+
+    padding: 9px 18px;
+
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-save:hover,
+.btn-update:hover,
+.tombol-simpan:hover {
+    background: var(--primary-dark);
+    color: white;
+}
+
+.btn-back,
+.tombol-batal {
+    display: inline-block;
+    background: white;
+    color: #495057;
+    border: 1px solid #d9dde1;
+    border-radius: 6px;
+
+    padding: 9px 18px;
+
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.btn-back:hover,
+.tombol-batal:hover {
+    background: #f1f3f5;
+    color: #212529;
+}
+
+
+/* =========================================
+   13. ALERT DAN PESAN ERROR
+========================================= */
+
+.alert-success {
+    background: #178385;
+    color: white;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.pesan-error {
+    color: var(--danger);
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+
+/* =========================================
+   14. RESPONSIVE
+========================================= */
+
+@media (max-width: 992px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
 
 @media (max-width: 768px) {
     .sidebar {
         width: 180px;
+        min-width: 180px;
+        padding: 18px 10px;
     }
 
+    .main-area,
     .main-content {
         width: calc(100% - 180px);
         margin-left: 180px;
     }
 
-    .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
+    .content-area,
     .page-container {
         padding: 15px;
     }
 
     .topbar {
-        padding: 0 15px;
+        padding: 12px 15px;
+    }
+
+    .topbar-user {
+        gap: 8px;
+    }
+
+    .form-card {
+        padding: 20px;
+    }
+
+    .brand-title,
+    .page-title {
+        font-size: 22px;
+    }
+
+    .tabel-toolbar,
+    .table-toolbar {
+        flex-wrap: wrap;
+    }
+
+    .search-form {
+        width: 100%;
+    }
+
+    .search-form .form-control {
+        flex: 1;
+        min-width: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .sidebar {
+        width: 125px;
+        min-width: 125px;
+        padding: 15px 8px;
+    }
+
+    .sidebar-brand {
+        font-size: 16px;
+        padding: 8px;
+    }
+
+    .sidebar-menu a {
+        font-size: 11px;
+        padding: 9px 8px;
+    }
+
+    .main-area,
+    .main-content {
+        width: calc(100% - 125px);
+        margin-left: 125px;
+    }
+
+    .content-area,
+    .page-container {
+        padding: 12px;
+    }
+
+    .topbar {
+        padding: 10px;
+    }
+
+    .topbar-user span,
+    .nama-user {
+        display: none;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-card {
+        padding: 15px;
+    }
+
+    .form-action {
+        flex-wrap: wrap;
+    }
+
+    .btn-add,
+    .tombol-tambah {
+        font-size: 12px;
+    }
+}
+
+/* =========================================
+   DATA VENDOR / SUPPLIER
+========================================= */
+
+.supplier-status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.supplier-status.active {
+    background: #d9eee4;
+    color: #21764c;
+}
+
+.supplier-status.inactive {
+    background: #f1f3f5;
+    color: #687174;
+}
+
+.btn-detail {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 5px;
+    background: #e6f1f0;
+    color: #126765;
+    border: 1px solid #c8e0dd;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.btn-detail:hover {
+    background: #126765;
+    color: white;
+}
+
+.supplier-form-card,
+.supplier-detail-card {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto 20px;
+    padding: 25px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.supplier-form-header,
+.supplier-detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.supplier-form-header h4,
+.supplier-detail-header h4 {
+    font-size: 19px;
+    font-weight: bold;
+    margin: 0 0 5px;
+    color: var(--text);
+}
+
+.supplier-form-header p,
+.supplier-detail-header p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin: 0;
+}
+
+.supplier-section {
+    margin-bottom: 25px;
+}
+
+.supplier-section-title {
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: bold;
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.supplier-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+}
+
+.supplier-detail-card {
+    max-width: 950px;
+}
+
+.supplier-detail-table {
+    margin-bottom: 0;
+}
+
+.supplier-detail-table th {
+    width: 230px;
+    background: #f7f9f9;
+    color: #4c5959;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.supplier-detail-table td {
+    font-size: 13px;
+}
+
+.supplier-detail-table th,
+.supplier-detail-table td {
+    padding: 12px 15px;
+    border-color: var(--border);
+}
+
+@media (max-width: 768px) {
+    .supplier-form-card,
+    .supplier-detail-card {
+        padding: 17px;
+    }
+
+    .supplier-form-header,
+    .supplier-detail-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .supplier-form-actions {
+        justify-content: stretch;
+    }
+
+    .supplier-form-actions > a,
+    .supplier-form-actions > button {
+        flex: 1;
+        text-align: center;
+    }
+
+    .supplier-detail-table th {
+        width: 140px;
+    }
+
+    .action-buttons {
+        flex-wrap: wrap;
     }
 }

@@ -4,7 +4,11 @@
 @section('content')
     <div class="tabel-toolbar">
         <div class="tambah-rak">
-            <a href="{{ route('raks.create') }}" class="tombol-tambah">Tambah Rak</a>
+            @auth
+                @if (auth()->user()->role === 'admin')
+                <a href="{{ route('raks.create') }}" class="tombol-tambah">Tambah Rak</a>
+                @endif
+            @endauth
         </div>
         <div class="search-box-tabel">
             <img src="{{ asset('Asset/search_icon_tabel.svg') }}" alt="search-table" class="search-icon-tabel">
