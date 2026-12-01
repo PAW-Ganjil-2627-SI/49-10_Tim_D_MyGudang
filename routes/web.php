@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\RakController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -7,6 +8,7 @@ use Illuminate\Support\Facades\Schema;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BarangController;
 use App\Http\Controllers\DashboardController;
+// use App\Http\Controllers\RakController;
 
 Route::get('/', function () {
     return redirect()->route('dashboard');
@@ -109,5 +111,14 @@ Route::get('/cek-koneksi', function () {
 
     }
 
+});
+
+Route::middleware('auth')->group(function () {
+    Route::resource('raks', RakController::class)->only(['index', 'create', 'store']);
+
+    // hanya admin
+    Route::middleware('role:admin')->group(function () {
+        Route::resource('raks', RakController::class)->only(['edit', 'update', 'destroy']);
+    });
 });
     
