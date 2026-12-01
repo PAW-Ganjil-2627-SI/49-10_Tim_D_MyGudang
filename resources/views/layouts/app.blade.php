@@ -43,8 +43,8 @@
                     Data Vendor
                 </a>
 
-                <a href="{{ url('/zonasi-rak') }}"
-                   class="{{ request()->is('zonasi-rak*') ? 'active' : '' }}">
+                <a href="{{ url('/raks') }}"
+                   class="{{ request()->is('raks*') ? 'active' : '' }}">
                     Zonasi & Rak
                 </a>
 
