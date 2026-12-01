@@ -4,7 +4,7 @@
 
 @section('content')
 
-    <div style="margin-bottom: 18px;">
+    {{-- <div style="margin-bottom: 18px;">
         @if(auth()->user()->role === 'admin')
             <span style="
                 display: inline-block;
@@ -30,7 +30,7 @@
                 KAMU LOGIN SEBAGAI USER
             </span>
         @endif
-    </div>
+    </div> --}}
 
     <div class="topbar d-flex justify-content-between align-items-center mb-4">
         <div>
