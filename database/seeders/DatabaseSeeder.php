@@ -22,6 +22,7 @@ class DatabaseSeeder extends Seeder
             BarangSeeder::class,
             SupplierSeeder::class,
             RakSeeder::class,
+            ArmadaSeeder::class,
         ]);
 
         // User::factory()->create([
@@ -30,3 +31,4 @@ class DatabaseSeeder extends Seeder
         // ]);
     }
 }
+
