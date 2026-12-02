@@ -9,6 +9,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\BarangController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\RakController;
+use App\Http\Controllers\ArmadaController;
 
 Route::get('/', function () {
     return redirect()->route('dashboard');
@@ -41,8 +42,10 @@ Route::middleware('auth')->group(function () {
             ->except(['index', 'show']);
 
         // Data Zonasi & Rak: tambah, simpan, edit, update, hapus
-        Route::resource('raks', RakController::class)
-            ->except(['index', 'show']);
+        Route::resource('raks', RakController::class)->except(['index', 'show']);
+
+        // Data Armada Operasional: tambah, simpan, edit, update, hapus
+        Route::resource('armada', ArmadaController::class)->except(['index', 'show']);
 
 
         // Cek koneksi database (khusus admin)
@@ -113,8 +116,10 @@ Route::middleware('auth')->group(function () {
         ->only(['index', 'show']);
 
     // Data Zonasi & Rak
-    Route::resource('raks', RakController::class)
-        ->only(['index']);
+    Route::resource('raks', RakController::class)->only(['index']);
+
+    // Data Armada Operasional
+    Route::resource('armada', ArmadaController::class)->only(['index']);
 
     // LOGOUT
 
@@ -185,3 +190,4 @@ Route::middleware('auth')->group(function () {
 Route::middleware(['auth'])->group(function () {
     Route::resource('suppliers', SupplierController::class);
 });
+
