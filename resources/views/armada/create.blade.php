@@ -14,11 +14,11 @@
             <div class="section-title">Informasi Armada</div>
             <div class="section-desc">Lengkapi detail kendaraan atau alat angkut gudang di bawah ini.</div>
 
-            @if (->any())
+            @if ($errors->any())
                 <div class="alert alert-danger">
                     <ul class="mb-0">
-                        @foreach (->all() as Cannot find path 'C:\49-10_Tim_D_MyGudang\.env.example' because it does not exist. Cannot find path 'C:\49-10_Tim_D_MyGudang' because it does not exist. File C:\Users\mlvma\AppData\Local\Programs\Microsoft VS Code\661626d0e7\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1 cannot be loaded because running scripts is disabled on this system. For more information, see about_Execution_Policies at https:/go.microsoft.com/fwlink/?LinkID=135170.)
-                            <li>{{ Cannot find path 'C:\49-10_Tim_D_MyGudang\.env.example' because it does not exist. Cannot find path 'C:\49-10_Tim_D_MyGudang' because it does not exist. File C:\Users\mlvma\AppData\Local\Programs\Microsoft VS Code\661626d0e7\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1 cannot be loaded because running scripts is disabled on this system. For more information, see about_Execution_Policies at https:/go.microsoft.com/fwlink/?LinkID=135170. }}</li>
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
                         @endforeach
                     </ul>
                 </div>

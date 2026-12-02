@@ -38,18 +38,18 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @forelse ( as )
+                    @forelse ($armada as $item)
                         <tr>
-                            <td>{{ ->iteration }}</td>
-                            <td>{{ ->jenis_armada }}</td>
-                            <td><span class="code-badge">{{ ->nomor_seri }}</span></td>
-                            <td>{{ ->kapasitas }}</td>
-                            <td>{{ ->status }}</td>
-                            <td>{{ date('d-m-Y', strtotime(->jadwal_rawat)) }}</td>
+                            <td>{{ $loop->iteration }}</td>
+                            <td>{{ $item->jenis_armada }}</td>
+                            <td><span class="code-badge">{{ $item->nomor_seri }}</span></td>
+                            <td>{{ $item->kapasitas }}</td>
+                            <td>{{ $item->status }}</td>
+                            <td>{{ date('d-m-Y', strtotime($item->jadwal_rawat)) }}</td>
                             @if(auth()->user()->role === 'admin')
                                 <td class="text-nowrap">
-                                    <a href="{{ route('armada.edit', ->id) }}" class="btn btn-action btn-edit">Edit</a>
-                                    <form action="{{ route('armada.destroy', ->id) }}" method="POST" class="d-inline"
+                                    <a href="{{ route('armada.edit', $item->id) }}" class="btn btn-action btn-edit">Edit</a>
+                                    <form action="{{ route('armada.destroy', $item->id) }}" method="POST" class="d-inline"
                                         onsubmit="return confirm('Yakin ingin menghapus data armada ini?')">
                                         @csrf
                                         @method('DELETE')
