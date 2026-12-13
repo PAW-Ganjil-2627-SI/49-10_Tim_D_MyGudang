@@ -1,25 +1,20 @@
 @extends('layouts.app')
-@section('page-title', 'Zonasi & Rak Gudang')
+@section('title', 'Zonasi & Rak Gudang')
 
 @section('content')
-    <div class="topbar d-flex justify-content-between align-items-center mb-4">
-        <div>
-            <div class="brand-title">Modul Zonasi & Rak</div>
-            <p class="brand-desc">Pengelolaan zona, lorong, kode rak, dan kapasitas penyimpanan gudang.</p>
+    <div class="tabel-toolbar">
+        <div class="tambah-rak">
+            @auth
+                @if (auth()->user()->role === 'admin')
+                <a href="{{ route('raks.create') }}" class="tombol-tambah">Tambah Rak</a>
+                @endif
+            @endauth
         </div>
-        @if(auth()->user()->role === 'admin')
-            <a href="{{ route('raks.create') }}" class="btn btn-add">+ Tambah Rak</a>
-        @endif
+        <div class="search-box-tabel">
+            <img src="{{ asset('Asset/search_icon_tabel.svg') }}" alt="search-table" class="search-icon-tabel">
+            <input type="text" class="search-box-tabel-placeholder" placeholder="Cari di Tabel...">
+        </div>
     </div>
-
-    <div class="inventory-card">
-
-        <div class="card-header-custom d-flex flex-wrap justify-content-between align-items-center gap-3">
-            <div>
-                <div class="card-title">Data Rak Gudang</div>
-                <div class="card-subtitle">Daftar seluruh rak yang tersimpan di gudang.</div>
-            </div>
-        </div>
 
     <table class="tabel-rak">
         <thead>
@@ -46,7 +41,7 @@
                     @if (auth()->user()->role === 'admin') {{-- ROLE --}}
                         <td>
                             <a href="{{ route('raks.edit', $rak) }}" class="tombol-edit">
-                                Edit
+                                <img src="{{ asset('Asset/Edit.svg') }}" alt="Edit" class="icon-aksi">
                             </a>
 
                             <form action="{{ route('raks.destroy', $rak) }}" method="POST" class="form-hapus"
@@ -54,7 +49,7 @@
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="tombol-hapus">
-                                    Delete
+                                    <img src="{{ asset('Asset/Delete.svg') }}" alt="Delete" class="icon-aksi">
                                 </button>
                             </form>
                         </td>
