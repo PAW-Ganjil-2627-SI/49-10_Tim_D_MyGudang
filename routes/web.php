@@ -191,5 +191,5 @@ Route::middleware(['auth'])->group(function () {
     Route::resource('suppliers', SupplierController::class);
 });
 
-
+//endpoint API untuk praktikum deployment 
 Route::get('/api/barang', function () { return \App\Models\barang::all(); });
