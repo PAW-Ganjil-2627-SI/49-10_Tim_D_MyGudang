@@ -19,8 +19,6 @@
     --danger-light: #fff1f1;
 
     --radius: 8px;
-
-    --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
 * {
@@ -420,7 +418,6 @@ body {
     border: 1px solid var(--border);
     border-radius: var(--radius);
     overflow: hidden;
-    box-shadow: var(--card-shadow);
 }
 
 .card-header-custom {

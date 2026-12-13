@@ -6,10 +6,10 @@
 
 @section('content')
 
-<div class="topbar topbar-card d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
     <div>
-        <div class="brand-title">Daftar Vendor / Supplier</div>
-        <p class="brand-desc">Kelola informasi perusahaan dan kontak supplier gudang.</p>
+        <h4 class="page-title mb-1">Daftar Vendor / Supplier</h4>
+        <p class="page-desc mb-0">Kelola informasi perusahaan dan kontak supplier gudang.</p>
     </div>
     @auth
         @if (auth()->user()->role === 'admin')

@@ -30,7 +30,7 @@
                 <th>Kode Rak</th>
                 <th>Kapasitas</th>
                 @if (auth()->user()->role === 'admin')
-                    <th>Aksi</th>
+                    <th>Edit</th>
                 @endif
             </tr>
         </thead>
